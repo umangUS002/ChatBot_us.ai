@@ -225,7 +225,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative flex items-center justify-center h-screen w-screen overflow-hidden p-2.5 sm:p-5 lg:p-6">
+    <div className="relative flex items-center justify-center h-[100dvh] w-screen overflow-hidden p-2.5 sm:p-5 lg:p-6">
       {/* Animated Background Layer */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#05060c]">
         {/* Drifting Aurora Orbs */}
@@ -272,7 +272,7 @@ export default function App() {
       </div>
 
       {/* Floating Chat Window Wrapper (with soft ambient glow ring) */}
-      <div className="animate-window-enter relative z-10 w-full max-w-5xl h-[90vh] max-h-[840px]">
+      <div className="animate-window-enter relative z-10 w-full max-w-5xl h-[calc(100dvh-1.25rem)] sm:h-[90vh] max-h-[840px]">
         <div className="animate-border-glow pointer-events-none absolute -inset-[1px] rounded-[26px] bg-gradient-to-br from-indigo-500/45 via-cyan-400/20 to-fuchsia-500/40 blur-[10px]" />
 
         <div className="relative flex h-full w-full rounded-3xl border border-white/12 bg-zinc-950/70 backdrop-blur-2xl shadow-[0_24px_80px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] overflow-hidden">
@@ -295,8 +295,9 @@ export default function App() {
           {/* Main Chat Column */}
           <div className="flex flex-col flex-1 min-w-0 h-full">
             {/* Header */}
-            <header className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-white/[0.08] bg-white/[0.02]">
-              <div className="flex items-center gap-2.5 min-w-0">
+            <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/[0.08] bg-white/[0.02]">
+              {/* Left Controls */}
+              <div className="flex items-center justify-start">
                 {/* Mobile Sidebar Toggle */}
                 <button
                   type="button"
@@ -341,7 +342,10 @@ export default function App() {
                     </svg>
                   </button>
                 )}
+              </div>
 
+              {/* Centered Brand */}
+              <div className="flex items-center justify-center gap-2.5 min-w-0">
                 <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 shadow-[0_0_20px_rgba(99,102,241,0.45)]">
                   <svg
                     className="h-4.5 w-4.5 text-white"
@@ -355,7 +359,7 @@ export default function App() {
                     <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
                   </svg>
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 text-left">
                   <h1 className="text-[15px] sm:text-base font-semibold tracking-tight text-white truncate">
                     us.ai
                   </h1>
@@ -364,28 +368,34 @@ export default function App() {
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                     </span>
-                    <span>{loading ? "Streaming response..." : "Ready to chat"}</span>
+                    <span className="whitespace-nowrap">
+                      {loading ? "Streaming..." : "Ready to chat"}
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <button
-                onClick={startNewChat}
-                disabled={loading}
-                className="group flex shrink-0 items-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-white/20 text-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-              >
-                <svg
-                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-90"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
+              {/* Right Controls */}
+              <div className="flex items-center justify-end">
+                <button
+                  onClick={startNewChat}
+                  disabled={loading}
+                  aria-label="New chat"
+                  className="group flex h-9 sm:h-auto shrink-0 items-center justify-center gap-1.5 px-2.5 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-white/20 text-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-                <span className="hidden sm:inline">New Chat</span>
-              </button>
+                  <svg
+                    className="h-4 w-4 sm:h-3.5 sm:w-3.5 transition-transform duration-300 group-hover:rotate-90"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  <span className="hidden sm:inline">New Chat</span>
+                </button>
+              </div>
             </header>
 
             {/* Messages */}
